@@ -1990,7 +1990,7 @@ h2.soft.folga-acento, h1.display.folga-acento { line-height: 1.02 }
     if (!cx || pg.offsetParent === null) return;
     var modelos = [].slice.call(cx.querySelectorAll("img[data-modelo]"));
     [].slice.call(cx.querySelectorAll(".copia")).forEach(function (n) { n.remove(); });
-    var W = pg.clientWidth, H = pg.clientHeight, cel = W < 700 ? 50 : 78, folga = W < 700 ? 4 : 8, max = W < 700 ? 26 : 52;
+    var W = pg.clientWidth, H = pg.clientHeight, cel = W < 700 ? 50 : 78, folga = W < 700 ? 4 : 8, max = 400;
     var base = pg.getBoundingClientRect(), ocupado = [];
     function guarda(r) { if (r.width) ocupado.push({ x: r.left - base.left - folga, y: r.top - base.top - folga, w: r.width + folga * 2, h: r.height + folga * 2 }); }
     [].slice.call(pg.querySelectorAll("h1, p, .zap-gigante")).forEach(function (el) {
@@ -1999,13 +1999,12 @@ h2.soft.folga-acento, h1.display.folga-acento { line-height: 1.02 }
     });
     [].slice.call(pg.querySelectorAll(".caminhos li, .contacts > div")).forEach(function (el) { guarda(el.getBoundingClientRect()); });
     var semente = 11; function acaso() { semente = (semente * 9301 + 49297) % 233280; return semente / 233280; }
-    var passo = cel * .8, lugares = [];
-    for (var y = 6; y < H - cel * .6; y += passo) for (var x = 4; x < W - cel * .6; x += passo) lugares.push([x, y]);
-    for (var i = lugares.length - 1; i > 0; i--) { var j = Math.floor(acaso() * (i + 1)), t = lugares[i]; lugares[i] = lugares[j]; lugares[j] = t; }
+    var passo = cel * (W < 700 ? 1.55 : 1.75), lugares = [], linha = 0;
+    for (var y = passo * .25; y < H - cel * .5; y += passo * .87, linha++) for (var x = (linha % 2 ? passo * .5 : 0) + passo * .2; x < W - cel * .5; x += passo) lugares.push([x, y]);
     function bate(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
     var postos = 0, ordem = modelos.slice().sort(function () { return acaso() - .5; });
     for (var k = 0; k < lugares.length && postos < max; k++) {
-      var s = Math.round(cel * (.72 + acaso() * .5)), q = { x: lugares[k][0] + (acaso() - .5) * 16, y: lugares[k][1] + (acaso() - .5) * 16, w: s, h: s };
+      var s = Math.round(cel * (.72 + acaso() * .5)), q = { x: lugares[k][0] + (acaso() - .5) * passo * .35, y: lugares[k][1] + (acaso() - .5) * passo * .35, w: s, h: s };
       if (q.x < 2 || q.y < 2 || q.x + s > W - 2 || q.y + s > H - 2) continue;
       var livre = true;
       for (var m = 0; m < ocupado.length; m++) if (bate(q, ocupado[m])) { livre = false; break; }
