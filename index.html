@@ -927,6 +927,10 @@ footer.bottom { background: var(--noite); padding-bottom: 0; overflow: hidden }
 /* Título com Ç e É em linhas seguidas: um pouco mais de espaço entre as linhas */
 h2.soft.folga-acento, h1.display.folga-acento { line-height: 1.02 }
 
+/* Contato: figurinhas pequenas ao fundo, por toda a página; mais claras para o texto continuar fácil de ler */
+.figurinhas .figurinha { opacity: .4 }
+[data-page="contato"] :is(p, .caminhos span, .contacts) { text-shadow: 0 0 3px rgba(242, 239, 232, .95), 0 0 8px rgba(242, 239, 232, .9) }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   html:not(.mov) .abre { height: auto } html:not(.mov) .abre-fixo { position: relative; height: auto; min-height: 0 } html:not(.mov) .inclinado { transform: none }
@@ -1990,7 +1994,7 @@ h2.soft.folga-acento, h1.display.folga-acento { line-height: 1.02 }
     if (!cx || pg.offsetParent === null) return;
     var modelos = [].slice.call(cx.querySelectorAll("img[data-modelo]"));
     [].slice.call(cx.querySelectorAll(".copia")).forEach(function (n) { n.remove(); });
-    var W = pg.clientWidth, H = pg.clientHeight, cel = W < 700 ? 50 : 78, folga = W < 700 ? 4 : 8, max = 400;
+    var W = pg.clientWidth, H = pg.clientHeight, cel = W < 700 ? 26 : 36, folga = 0, max = 400;
     var base = pg.getBoundingClientRect(), ocupado = [];
     function guarda(r) { if (r.width) ocupado.push({ x: r.left - base.left - folga, y: r.top - base.top - folga, w: r.width + folga * 2, h: r.height + folga * 2 }); }
     [].slice.call(pg.querySelectorAll("h1, p, .zap-gigante")).forEach(function (el) {
@@ -1998,8 +2002,9 @@ h2.soft.folga-acento, h1.display.folga-acento { line-height: 1.02 }
       var rg = document.createRange(); rg.selectNodeContents(el); [].slice.call(rg.getClientRects()).forEach(guarda);
     });
     [].slice.call(pg.querySelectorAll(".caminhos li, .contacts > div")).forEach(function (el) { guarda(el.getBoundingClientRect()); });
+    ocupado = []; /* agora ficam por tudo, ao fundo, inclusive atrás do texto */
     var semente = 11; function acaso() { semente = (semente * 9301 + 49297) % 233280; return semente / 233280; }
-    var passo = cel * (W < 700 ? 1.55 : 1.75), lugares = [], linha = 0;
+    var passo = cel * 1.75, lugares = [], linha = 0;
     for (var y = passo * .25; y < H - cel * .5; y += passo * .87, linha++) for (var x = (linha % 2 ? passo * .5 : 0) + passo * .2; x < W - cel * .5; x += passo) lugares.push([x, y]);
     function bate(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
     var postos = 0, ordem = modelos.slice().sort(function () { return acaso() - .5; });
