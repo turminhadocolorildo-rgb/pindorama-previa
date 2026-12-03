@@ -917,6 +917,13 @@ footer.bottom { background: var(--noite); padding-bottom: 0; overflow: hidden }
 .zoom-fecha { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--creme); color: var(--preto); font-size: 1.6rem; line-height: 1; cursor: pointer }
 .zoom-fecha:focus-visible { outline: 3px solid var(--ipe); outline-offset: 2px }
 
+/* Selo Vaga Fundador reativo: o giro é feito pelo script; o mouse acelera e aumenta, o toque dá um pulo */
+.selo-gira.selo-vivo svg { animation: none !important; will-change: transform }
+.selo-gira.selo-vivo { cursor: pointer; transition: scale .35s var(--ease), box-shadow .35s var(--ease) }
+@media (hover: hover) { .selo-gira.selo-vivo:hover { scale: 1.12; box-shadow: 0 12px 26px -10px rgba(17, 17, 17, .45) } }
+.selo-gira.pulou { animation: selo-pula .45s var(--ease) }
+@keyframes selo-pula { 40% { scale: 1.22 } 100% { scale: 1 } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   html:not(.mov) .abre { height: auto } html:not(.mov) .abre-fixo { position: relative; height: auto; min-height: 0 } html:not(.mov) .inclinado { transform: none }
@@ -1579,6 +1586,25 @@ footer.bottom { background: var(--noite); padding-bottom: 0; overflow: hidden }
     pintaPausa();
   }
   mostra(0);
+
+  /* ---------- Selo "Vaga Fundador": gira sempre e reage ao mouse, à rolagem e ao toque ---------- */
+  document.querySelectorAll(".selo-gira").forEach(function (selo) {
+    var svg = selo.querySelector("svg"); if (!svg) return;
+    selo.classList.add("selo-vivo");
+    var ang = 0, extra = 0, perto = false, ultY = window.scrollY, antes = 0;
+    selo.addEventListener("pointerenter", function () { perto = true; });
+    selo.addEventListener("pointerleave", function () { perto = false; });
+    selo.addEventListener("click", function () { extra += 14; selo.classList.remove("pulou"); void selo.offsetWidth; selo.classList.add("pulou"); });
+    window.addEventListener("scroll", function () { var y = window.scrollY; extra += Math.min(Math.abs(y - ultY) * .06, 6); ultY = y; }, { passive: true });
+    function anda(t) {
+      var dt = antes ? Math.min(t - antes, 50) : 16; antes = t;
+      var vel = .016 * (perto ? 4 : 1);
+      ang = (ang + vel * dt + extra) % 360; extra *= .9;
+      svg.style.transform = "rotate(" + ang.toFixed(2) + "deg)";
+      requestAnimationFrame(anda);
+    }
+    requestAnimationFrame(anda);
+  });
 
   /* ---------- Faz a conta: clicar na foto abre ela grande e nítida ---------- */
   (function () {
