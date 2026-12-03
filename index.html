@@ -136,8 +136,8 @@ main { padding-bottom: 5.6rem }
 .brilhos .estrela path { fill: none; stroke: var(--preto); stroke-width: 1.4; stroke-linejoin: round }
 .brilhos .bola { border-radius: 50% }
 .copy > *:not(.brilhos) { position: relative; z-index: 1 }
-@media (prefers-reduced-motion: no-preference) {
-  .brilhos > * { animation: brota .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 250ms) }
+@media all {
+  html:not(.sem-mov) .brilhos > * { animation: brota .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 250ms) }
   @keyframes brota { from { transform: scale(0) rotate(-40deg) } to { transform: none } }
 }
 
@@ -930,10 +930,10 @@ h2.soft.folga-acento { line-height: 1.02 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
   html:not(.mov) .abre { height: auto } html:not(.mov) .abre-fixo { position: relative; height: auto; min-height: 0 } html:not(.mov) .inclinado { transform: none }
-  .q { transition: none } .q.agora::after { animation: none }
-  .btn, .seta, .slide, .zap-gigante, .caminhos svg { transition: none }
+  html:not(.mov) .q { transition: none } html:not(.mov) .q.agora::after { animation: none }
+  html:not(.mov) :is(.btn, .seta, .slide, .zap-gigante, .caminhos svg) { transition: none }
 
-  .cresce .barra i, .acende .vaga .back { animation: none }
+  html:not(.mov) :is(.cresce .barra i, .acende .vaga .back) { animation: none }
 }
 </style>
 
@@ -1497,13 +1497,13 @@ h2.soft.folga-acento { line-height: 1.02 }
 (function () {
   /* Movimento: segue o pedido do aparelho, mas a pessoa pode ligar as animações (fica guardado neste navegador) */
   var calmoSO = window.matchMedia("(prefers-reduced-motion: reduce)").matches, querMov = null;
-  try { querMov = localStorage.getItem("pindorama-movimento"); } catch (e) {}
-  var calmo = calmoSO && querMov !== "sim";
-  if (calmoSO && !calmo) document.documentElement.classList.add("mov");
+  try { querMov = localStorage.getItem("pindorama-mov2"); } catch (e) {}
+  var calmo = querMov === "nao";
+  if (calmoSO && !calmo) document.documentElement.classList.add("mov"); if (calmo) document.documentElement.classList.add("sem-mov");
   var movBtn = document.getElementById("mov-btn");
   if (movBtn && calmoSO) {
     movBtn.hidden = false; movBtn.textContent = calmo ? "Ligar as animações" : "Desligar as animações";
-    movBtn.addEventListener("click", function () { try { localStorage.setItem("pindorama-movimento", calmo ? "sim" : "nao"); } catch (e) {} location.reload(); });
+    movBtn.addEventListener("click", function () { try { localStorage.setItem("pindorama-mov2", calmo ? "sim" : "nao"); } catch (e) {} location.reload(); });
   }
 
   /* ---------- WhatsApp ---------- */
