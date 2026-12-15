@@ -1004,11 +1004,8 @@ h2.soft.folga-acento.folga-mais { line-height: 1.12 }
 /* Pindorama do Bem: a arara-azul aponta para "Ainda não tem ninguém aqui." (pedido do Gabe, 2026-12-15) */
 .bem-aponta { display: flex; align-items: center; gap: clamp(.5rem, 1.5vw, 1rem) }
 .mascote-aponta { flex: none; width: clamp(92px, 26vw, 130px); height: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .18)) }
-@media (min-width: 880px) {
-  .bem-aponta { position: relative }
-  .mascote-aponta { position: absolute; z-index: 2; right: calc(100% + .3rem); top: 0; translate: 0 -38%; width: clamp(150px, 13vw, 190px) }
-  .papel .slide.s-livre .exemplo { right: auto; left: 5% }
-}
+/* No computador, o mesmo arranjo do celular: a arara ao lado da frase, sem ficar solta em cima do tablet (Gabe, 2026-12-15) */
+@media (min-width: 880px) { .mascote-aponta { width: clamp(130px, 11vw, 160px) } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
