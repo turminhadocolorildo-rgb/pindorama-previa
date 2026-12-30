@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Inglês antes de chegar</title>
+<meta name="claude:search" content="Joguinho rápido de inglês para jogar no celular durante uma corrida de carro. São três perguntas de múltipla escolha com frases úteis no caminho, uma arara-azul que avança a cada acerto e, no fim, um cupom de exemplo. Quiz de idiomas, minigame, exemplo de anúncio interativo da Pindorama Mídia.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icone-escuro.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{--noite:#06221E;--ipe:#F2C14E;--creme:#FFF3D2;--papel:#FFFDF7;--tucano:#E07B39}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--noite);color:var(--creme);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+#jogo{min-height:100%;display:grid;grid-template-rows:minmax(190px,31vh) 1fr;max-width:1240px;margin:auto}
+#jogo.inicio{grid-template-rows:1fr auto}
+.inicio #arara{height:min(58%,270px)}
+#ceu{position:relative;overflow:hidden;background:#F3D3A8 url(img/jogo-cenario.jpg) 0 60%/auto 135%;transition:background-position 1s ease}
+#marca{position:absolute;top:14px;left:16px;display:flex;gap:8px;align-items:center;background:var(--papel);color:var(--noite);border-radius:99px;padding:6px 14px 6px 10px;font-size:13px;font-weight:700}
+#marca img{height:22px}
+#arara{position:absolute;bottom:9%;left:6%;height:58%;transition:left 1s ease;filter:none}
+#rua{position:absolute;inset:auto 0 0;height:9px;background:var(--noite)}
+#rua i{display:block;height:100%;width:0;background:var(--ipe);transition:width 1s ease}
+main{padding:22px max(16px,5vw) 18px;display:flex;flex-direction:column;width:100%;max-width:680px;margin:0 auto}
+h1{font:900 clamp(32px,9vw,50px)/1.02 Archivo,Impact,sans-serif;font-stretch:68%;margin:0 0 12px;text-wrap:balance}
+h1:focus{outline:0}
+p{margin:0 0 14px}
+.passo{color:var(--ipe);font-weight:700;font-size:14px;margin:0 0 6px}
+button{font:700 17px/1.25 Montserrat,system-ui,sans-serif;cursor:pointer;border:0;border-radius:16px;min-height:56px;padding:12px 18px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vai{background:var(--ipe);color:#111;border-radius:99px;width:100%}
+#ops{display:grid;gap:10px}
+#ops button{background:var(--papel);color:var(--noite);text-align:left;box-shadow:0 4px 0 #b9ab86}
+#ops button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9ab86}
+#ops .nao{background:#f3c9b0;box-shadow:none;text-decoration:line-through}
+#ops .sim{background:var(--ipe);box-shadow:none}
+#ops button:disabled{cursor:default;color:var(--noite)}
+#ops button:disabled:not(.sim):not(.nao){opacity:.45}
+#diz{min-height:3.2em;margin:14px 0 10px;font-weight:700}
+ul{list-style:none;margin:0 0 16px;padding:0}
+li{padding:9px 0;border-bottom:1px solid #2b4a44;line-height:1.35}
+li b{display:block;color:var(--ipe);font-size:18px}
+#cupom{background:var(--ipe);color:#111;border-radius:16px;padding:14px 18px;margin-bottom:14px;-webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+#cupom strong{display:block;font:900 30px/1.1 Archivo,Impact,sans-serif;font-stretch:72%}
+.nota{font-size:14px;line-height:1.45}
+footer{margin-top:auto;padding-top:18px;font-size:13px;color:#b9ccc6}
+@media(min-width:900px){#jogo,#jogo.inicio{grid-template-rows:none;grid-template-columns:1fr 1fr}#ceu{background-size:auto 105%}main{margin:auto}#arara{height:34%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="jogo" class="inicio">
+  <div id="ceu"><span id="marca"><img src="img/icone-escuro.png" alt="">Pindorama</span><img id="arara" src="img/jogo-arara-acena.webp" alt="Arara-azul, a mascote da Pindorama"><div id="rua"><i></i></div></div>
+  <main>
+    <div id="cena">
+      <h1 tabindex="-1">Dá tempo de aprender uma frase em inglês antes de chegar.</h1>
+      <p>São 3 perguntas. A arara vai junto até o destino.</p>
+      <button class="vai" id="comecar">Começar</button>
+    </div>
+    <footer>Exemplo feito pela Pindorama Mídia. Não é um produto oficial da Fluency Academy.</footer>
+  </main>
+</div>
+<script>
+{
+const qs=[
+ {sit:'O motorista vai passar da entrada. Como dizer "vire à direita"?',ops:[
+  ['Turn left','Left é esquerda. Você ia passear mais um pouco.'],
+  ['Turn right','Isso! Right é direita.',1],
+  ['Turn white','White é branco. O carro não muda de cor.']]},
+ {sit:'Você está quase lá. Como pedir para parar aqui?',ops:[
+  ['Could you stop here, please?','Isso! Stop é parar, e o please deixa tudo mais gentil.',1],
+  ['Could you sleep here, please?','Sleep é dormir. Melhor não, ele está dirigindo.'],
+  ['Could you shop here, please?','Shop é fazer compras. Fica para depois.']]},
+ {sit:'Chegou! Como agradecer pela corrida?',ops:[
+  ['Thanks for the rice!','Rice é arroz. Ninguém pediu marmita.'],
+  ['Thanks for the light!','Light é luz. Bonito, mas não é isso.'],
+  ['Thanks for the ride!','Isso! Ride é a corrida, a carona.',1]]}];
+const frases=[['Turn right','Vire à direita'],['Could you stop here, please?','Você pode parar aqui, por favor?'],['Thanks for the ride!','Obrigado pela corrida!']];
+const $=s=>document.querySelector(s),cena=$('#cena'),arara=$('#arara');
+const pose=n=>arara.src='img/jogo-arara-'+n+'.webp';
+const anda=n=>{arara.style.left=6+n*14+'%';$('#rua i').style.width=n/3*100+'%';$('#ceu').style.backgroundPosition=n/3*100+'% 60%'};
+const foco=()=>{cena.querySelector('h1').focus({preventScroll:true});scrollTo(0,0)};
+function pergunta(i){
+  const q=qs[i];$("#jogo").className="";pose('voa');
+  cena.innerHTML=`<p class="passo">Pergunta ${i+1} de 3</p><h1 tabindex="-1">${q.sit}</h1><div id="ops">${q.ops.map((o,k)=>`<button data-k="${k}" lang="en">${o[0]}</button>`).join('')}</div><p id="diz" aria-live="polite"></p>`;
+  foco();
+  $('#ops').onclick=e=>{
+    const b=e.target.closest('button');if(!b||b.disabled)return;
+    const o=q.ops[b.dataset.k];$('#diz').textContent=o[1];b.disabled=true;
+    if(!o[2]){b.className='nao';pose('tonta');return}
+    b.className='sim';pose('ri');anda(i+1);
+    document.querySelectorAll('#ops button').forEach(x=>x.disabled=true);
+    const v=document.createElement('button');v.className='vai';v.id='seguir';v.textContent=i<2?'Seguir viagem':'Descer do carro';
+    v.onclick=()=>i<2?pergunta(i+1):fim();
+    cena.append(v);v.focus({preventScroll:true});v.scrollIntoView({block:'nearest'});
+  };
+}
+function fim(){
+  pose('acena');
+  cena.innerHTML=`<h1 tabindex="-1">Você chegou com 3 frases novas.</h1><ul>${frases.map(f=>`<li><b lang="en">${f[0]}</b>${f[1]}</li>`).join('')}</ul><div id="cupom"><strong>Sua aula grátis</strong>Cupom de exemplo: PINDORAMA</div><p class="nota">Aqui entram a aula grátis e o cupom da Fluency, se vocês toparem. O cupom mostra quem veio dos carros.</p><button class="vai" id="denovo">Jogar de novo</button>`;
+  $('#denovo').onclick=()=>{anda(0);pergunta(0)};foco();
+}
+$('#comecar').onclick=()=>pergunta(0);
+['voa','ri','tonta'].forEach(n=>new Image().src='img/jogo-arara-'+n+'.webp');
+}
+</script>
+</body>
+</html>
